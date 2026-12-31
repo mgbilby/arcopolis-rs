@@ -1,8 +1,6 @@
 # arcopolis-rs
 
-<!-- Add Zenodo Concept DOI badge once minted:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.<CONCEPT_ID>.svg)](https://doi.org/10.5281/zenodo.<CONCEPT_ID>)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25849456.svg)](https://doi.org/10.5281/zenodo.25849456)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![crates.io](https://img.shields.io/crates/v/arcopolis.svg)](https://crates.io/crates/arcopolis)
 [![docs.rs](https://img.shields.io/docsrs/arcopolis)](https://docs.rs/arcopolis)
