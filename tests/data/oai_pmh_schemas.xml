@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/">
+  <responseDate>2026-12-30T21:00:00Z</responseDate>
+  <request verb="ListRecords">https://repo.example.org/oai</request>
+  <ListRecords>
+    <record>
+      <header>
+        <identifier>oai:repo.example.org:qdc-1</identifier>
+        <datestamp>2026-10-01</datestamp>
+        <setSpec>open</setSpec>
+      </header>
+      <metadata>
+        <qdc:qualifieddc xmlns:qdc="http://example.org/qdc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/">
+          <dcterms:alternative>Qualified DC Example &amp; Study</dcterms:alternative>
+          <dc:contributor>Ada Lovelace</dc:contributor>
+          <dcterms:abstract><![CDATA[An abstract inside CDATA with <tags>.]]></dcterms:abstract>
+          <dc:subject>computing</dc:subject>
+          <dc:identifier>https://hdl.handle.net/1234/5678</dc:identifier>
+          <dcterms:license>https://creativecommons.org/licenses/by/4.0/</dcterms:license>
+        </qdc:qualifieddc>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:repo.example.org:dcite-2</identifier>
+        <datestamp>2026-10-02</datestamp>
+      </header>
+      <metadata>
+        <oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+          <payload>
+            <resource xmlns="http://datacite.org/schema/kernel-4">
+              <identifier identifierType="DOI">10.5555/example.42</identifier>
+              <alternateIdentifiers>
+                <alternateIdentifier alternateIdentifierType="URL">https://example.org/rec/42</alternateIdentifier>
+              </alternateIdentifiers>
+              <titles>
+                <title titleType="Subtitle">A Subtitle</title>
+                <title>DataCite Main Title</title>
+              </titles>
+              <creators>
+                <creator><creatorName>Hopper, Grace</creatorName></creator>
+              </creators>
+              <descriptions>
+                <description descriptionType="Other">Not the abstract</description>
+                <description descriptionType="Abstract">Preferred abstract text.</description>
+              </descriptions>
+              <subjects>
+                <subject>compilers</subject>
+              </subjects>
+              <rightsList>
+                <rights rightsURI="https://spdx.org/licenses/MIT">MIT License</rights>
+              </rightsList>
+            </resource>
+          </payload>
+        </oai_datacite>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:repo.example.org:cerif-3</identifier>
+        <datestamp>2026-10-03</datestamp>
+      </header>
+      <metadata>
+        <cerif:Publication xmlns:cerif="https://www.openaire.eu/cerif-profile/1.1/">
+          <cerif:Title>CERIF OpenAIRE Study</cerif:Title>
+          <cerif:Authors>
+            <cerif:Author>
+              <cerif:Person>
+                <cerif:PersonName>Turing, Alan</cerif:PersonName>
+              </cerif:Person>
+            </cerif:Author>
+          </cerif:Authors>
+          <cerif:Abstract>CERIF abstract summary.</cerif:Abstract>
+          <cerif:Keyword>logic</cerif:Keyword>
+          <cerif:DOI>10.5555/cerif.99</cerif:DOI>
+          <cerif:License>CC-BY-4.0</cerif:License>
+        </cerif:Publication>
+      </metadata>
+    </record>
+    <record>
+      <header>
+        <identifier>oai:repo.example.org:mods-4</identifier>
+        <datestamp>2026-10-04</datestamp>
+      </header>
+      <metadata>
+        <mods:mods xmlns:mods="http://www.loc.gov/mods/v3">
+          <mods:titleInfo>
+            <mods:title>MODS Primary Title</mods:title>
+            <mods:subTitle>Subtitle Here</mods:subTitle>
+          </mods:titleInfo>
+          <mods:name type="personal">
+            <mods:namePart type="family">Knuth</mods:namePart>
+            <mods:namePart type="given">Donald</mods:namePart>
+            <mods:role><mods:roleTerm type="code">aut</mods:roleTerm></mods:role>
+          </mods:name>
+          <mods:name type="personal">
+            <mods:namePart>Editor Person</mods:namePart>
+            <mods:role><mods:roleTerm type="code">edt</mods:roleTerm></mods:role>
+          </mods:name>
+          <mods:abstract>MODS abstract content.</mods:abstract>
+          <mods:subject><mods:topic>algorithms</mods:topic></mods:subject>
+          <mods:identifier type="doi">10.5555/mods.7</mods:identifier>
+          <mods:accessCondition type="use and reproduction" href="https://spdx.org/licenses/Apache-2.0">Apache 2.0</mods:accessCondition>
+        </mods:mods>
+      </metadata>
+    </record>
+  </ListRecords>
+</OAI-PMH>

@@ -1,0 +1,102 @@
+{
+  "hits": {
+    "total": 1,
+    "hits": [
+      {
+        "id": "90000100",
+        "parent": {
+          "id": "90000099",
+          "pids": {
+            "doi": { "identifier": "10.5555/invenio.99", "provider": "datacite" }
+          }
+        },
+        "pids": {
+          "doi": { "identifier": "10.5555/invenio.100", "provider": "datacite" }
+        },
+        "access": { "record": "restricted", "files": "restricted" },
+        "files": {
+          "default_preview": "data.csv",
+          "order": ["data.csv"],
+          "entries": {
+            "data.csv": { "checksum": "md5:11111111111111111111111111111111", "size": 512 },
+            "README.txt": { "checksum": "md5:22222222222222222222222222222222", "size": 128 }
+          }
+        },
+        "metadata": {
+          "resource_type": { "id": "dataset" },
+          "title": "Extended InvenioRDM Fixture",
+          "version": "2.1.0",
+          "publication_date": "2026-12-30",
+          "description": "<p>Full description with <strong>details</strong>.</p>",
+          "copyright": "Copyright (c) 2026 Example Org",
+          "creators": [
+            {
+              "person_or_org": {
+                "type": "personal",
+                "given_name": "Ada",
+                "family_name": "Lovelace",
+                "identifiers": [
+                  { "scheme": "orcid", "identifier": "0000-0002-1825-0097" },
+                  { "scheme": "gnd", "identifier": "119232022" }
+                ]
+              },
+              "affiliations": [
+                { "name": "Analytical Institute", "id": "https://ror.org/00pjdza24" }
+              ]
+            }
+          ],
+          "contributors": [
+            {
+              "role": { "id": "datacurator" },
+              "person_or_org": {
+                "type": "personal",
+                "name": "Babbage, Charles",
+                "identifiers": [
+                  { "scheme": "isni", "identifier": "0000000121032683" }
+                ]
+              },
+              "affiliations": [
+                { "name": "Difference Lab" }
+              ]
+            }
+          ],
+          "rights": [
+            {
+              "title": { "en": "Custom Institutional License" },
+              "link": "https://example.org/license"
+            }
+          ],
+          "funding": [
+            {
+              "funder": { "name": "Science Trust", "id": "055555555" },
+              "award": {
+                "number": "ST-2026",
+                "title": { "en": "Metadata Integrity Award" },
+                "identifiers": [
+                  { "scheme": "url", "identifier": "https://example.org/awards/ST-2026" }
+                ]
+              }
+            }
+          ],
+          "related_identifiers": [
+            {
+              "identifier": "https://example.org/docs",
+              "scheme": "url",
+              "relation_type": { "id": "isdocumentedby" },
+              "resource_type": { "id": "publication" }
+            },
+            {
+              "identifier": "https://github.com/example/extended",
+              "scheme": "url",
+              "relation_type": { "id": "issupplementto" },
+              "resource_type": { "id": "software" }
+            }
+          ]
+        },
+        "custom_fields": {
+          "code:codeRepository": "https://github.com/example/extended"
+        }
+      }
+    ]
+  }
+}

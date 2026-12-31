@@ -1,0 +1,95 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - run: cargo test --all-features --all-targets
+      - run: cargo test --no-default-features
+      - run: cargo test --no-default-features --features oai
+      - run: cargo test --no-default-features --features inveniordm
+      - run: cargo test --no-default-features --features manifests
+      - run: cargo test --no-default-features --features platforms
+      - run: cargo test --no-default-features --features audit
+      - run: cargo test --no-default-features --features drift
+      - run: cargo test --no-default-features --features online
+
+  msrv:
+    name: MSRV (1.87)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.87"
+      - run: cargo test --all-features --all-targets
+
+  wasm:
+    name: wasm32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+      - run: cargo check --target wasm32-unknown-unknown --all-features
+
+  lint:
+    name: Format, clippy, docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --all-features --all-targets -- -D warnings
+      - run: cargo doc --all-features --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  package:
+    name: Package & dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+      - run: cargo package --list
+      - run: cargo publish --dry-run
+      - name: Verify unpacked tarball builds and passes offline
+        run: |
+          set -eu
+          cargo package --no-verify
+          mkdir -p "$RUNNER_TEMP/unpacked"
+          tar xzf target/package/arcopolis-*.crate -C "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP"/unpacked/arcopolis-*
+          cargo test --offline --all-targets

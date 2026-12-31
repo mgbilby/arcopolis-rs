@@ -1,0 +1,71 @@
+[package]
+name = "arcopolis"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87"
+description = "Scholarly repository & deposit metadata crosswalk for Rust: OAI-PMH v2.0 XML (oai_dc, qdc, oai_datacite, cerif, mods + Identify/ListSets/ListMetadataFormats), 12-table InvenioRDM JSON/JSONL, Figshare, Dataverse, Dryad, OSF, CITATION.cff, .zenodo.json, codemeta.json, SPDX normalization, and transport-agnostic OAI/InvenioRDM query & dry-run write workflows."
+repository = "https://github.com/mgbilby/arcopolis-rs"
+documentation = "https://docs.rs/arcopolis"
+license = "MIT"
+readme = "README.md"
+keywords = ["scholarly", "oai-pmh", "inveniordm", "zenodo", "metadata"]
+categories = ["parser-implementations", "science", "encoding"]
+publish = true
+
+# Keep the published tarball self-contained so `cargo test --offline` passes
+# inside the unpacked `.crate` archive (the synthetic fixtures are ~20 KB).
+include = [
+    "/src/**/*.rs",
+    "/tests/**",
+    "/examples/**",
+    "/docs/PARITY.md",
+    "/Cargo.toml",
+    "/README.md",
+    "/ARCHITECTURE.md",
+    "/CHANGELOG.md",
+    "/CITATION.cff",
+    "/COMPARISON.md",
+    "/CONTRIBUTING.md",
+    "/RECIPES.md",
+    "/SECURITY.md",
+    "/WALKTHROUGH.md",
+    "/LICENSE",
+    "/NOTICE",
+]
+
+[features]
+default = ["oai", "inveniordm", "manifests", "platforms", "audit", "drift", "online"]
+# Enable serde Serialize/Deserialize derives across data model types.
+serde = ["dep:serde"]
+# OAI-PMH v2.0 XML streaming reader, 5-schema payload normalizer, and verb parsers (quick-xml).
+oai = ["dep:quick-xml"]
+# Lossless InvenioRDM JSON/JSONL / hits.hits reader across all 12 normalized tables (serde_json).
+inveniordm = ["serde", "dep:serde_json"]
+# Repository citation & deposit manifests: CITATION.cff (yaml-rust2), .zenodo.json, codemeta.json.
+manifests = ["serde", "dep:serde_json", "dep:yaml-rust2"]
+# Normalized JSON/JSONL readers for Figshare v2/v3, Dataverse, Dryad v2, and OSF v2 (serde_json).
+platforms = ["serde", "dep:serde_json"]
+# Non-duplicative SPDX license normalization & validation backed by `spdx`.
+audit = ["dep:spdx"]
+# High-level offline deposit-drift & cross-manifest license parity auditing.
+drift = ["inveniordm", "manifests", "audit"]
+# Transport-agnostic OAI-PMH harvesting and InvenioRDM query / dry-run-by-default write workflows.
+online = ["oai", "inveniordm"]
+
+[dependencies]
+quick-xml = { version = "0.43", optional = true }
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+spdx = { version = "0.13", optional = true }
+yaml-rust2 = { version = "0.13", optional = true }
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[[test]]
+name = "parity"
+required-features = ["oai", "inveniordm", "manifests", "platforms", "audit", "drift", "online"]
+
+[[example]]
+name = "drift_audit"
+required-features = ["oai", "inveniordm", "manifests", "drift"]

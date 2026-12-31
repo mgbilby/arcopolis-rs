@@ -1,0 +1,54 @@
+{
+  "status": "OK",
+  "data": {
+    "id": 4200,
+    "identifier": "FK2/ABCDEF",
+    "persistentUrl": "https://doi.org/10.7910/DVN/ABCDEF",
+    "protocol": "doi",
+    "authority": "10.7910/DVN",
+    "publicationDate": "2026-02-20",
+    "publisher": "Example Dataverse",
+    "name_of_dataverse": "Digital Humanities",
+    "latestVersion": {
+      "versionNumber": 1,
+      "versionMinorNumber": 2,
+      "versionState": "RELEASED",
+      "license": {"name": "CC0 1.0", "uri": "http://creativecommons.org/publicdomain/zero/1.0"},
+      "termsOfUse": "Public domain dedication",
+      "fileAccessRequest": true,
+      "metadataBlocks": {
+        "citation": {
+          "fields": [
+            {"typeName": "title", "typeClass": "primitive", "multiple": false, "value": "Synthetic Dataverse Study"},
+            {"typeName": "dsDescription", "typeClass": "compound", "multiple": true, "value": [{"dsDescriptionValue": {"value": "Description text"}}]},
+            {"typeName": "subject", "typeClass": "controlledVocabulary", "multiple": true, "value": ["Arts and Humanities"]},
+            {"typeName": "keyword", "typeClass": "compound", "multiple": true, "value": [{"keywordValue": {"value": "archival"}}]},
+            {"typeName": "author", "typeClass": "compound", "multiple": true, "value": [{"authorName": {"value": "Turing, Alan"}, "authorAffiliation": {"value": "Bletchley"}, "authorIdentifierScheme": {"value": "ISNI"}, "authorIdentifier": {"value": "0000000121285426"}}]}
+          ]
+        },
+        "geospatial": {
+          "fields": [
+            {"typeName": "geographicUnit", "typeClass": "primitive", "multiple": true, "value": ["County"]}
+          ]
+        }
+      },
+      "files": [
+        {
+          "label": "survey.tab",
+          "directoryLabel": "data",
+          "restricted": false,
+          "categories": ["Data"],
+          "description": "Primary survey table",
+          "dataFile": {
+            "id": 777,
+            "filename": "survey.tab",
+            "contentType": "text/tab-separated-values",
+            "filesize": 2048,
+            "persistentId": "doi:10.7910/DVN/ABCDEF/1234",
+            "checksum": {"type": "MD5", "value": "0123456789abcdef0123456789abcdef"}
+          }
+        }
+      ]
+    }
+  }
+}

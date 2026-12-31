@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: Multi-License Tool
+license:
+  - MIT
+  - Apache-2.0
+identifiers:
+  - type: doi
+    value: 10.5555/multi.123
+authors:
+  - name: Research Collective
+  - given-names: Grace
+    family-names: Hopper
+    orcid: "https://orcid.org/0000-0002-1825-0097"
+repository-code: "https://github.com/example/multi-license"
+version: 1.5.0
+date-released: 2026-11-15

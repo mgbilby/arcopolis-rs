@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "id": "abc12",
+      "type": "nodes",
+      "attributes": {
+        "title": "Synthetic OSF Project",
+        "description": "Component hierarchy example.",
+        "category": "project",
+        "date_created": "2026-01-10T00:00:00Z",
+        "date_modified": "2026-05-01T00:00:00Z",
+        "public": true,
+        "registration": false,
+        "preprint": false,
+        "fork": false,
+        "tags": ["open-science", "reproducibility"]
+      },
+      "relationships": {
+        "license": {"data": {"id": "CC-BY-4.0", "type": "licenses"}},
+        "parent": {"data": {"id": "root0", "type": "nodes"}},
+        "root": {"data": {"id": "root0", "type": "nodes"}}
+      },
+      "links": {"html": "https://osf.io/abc12/"}
+    }
+  ],
+  "included": [
+    {
+      "id": "abc12-user99",
+      "type": "contributors",
+      "attributes": {"bibliographic": true, "permission": "admin", "index": 0},
+      "relationships": {
+        "node": {"data": {"id": "abc12", "type": "nodes"}},
+        "users": {"data": {"id": "user99", "type": "users"}}
+      },
+      "embeds": {"users": {"data": {"attributes": {"full_name": "Emmy Noether"}}}}
+    },
+    {
+      "id": "file1",
+      "type": "files",
+      "attributes": {
+        "name": "analysis.R",
+        "kind": "file",
+        "path": "/file1",
+        "materialized_path": "/analysis.R",
+        "size": 1024,
+        "provider": "osfstorage",
+        "date_modified": "2026-05-01T00:00:00Z",
+        "extra": {"hashes": {"md5": "11111111111111111111111111111111", "sha256": "2222222222222222222222222222222222222222222222222222222222222222"}}
+      },
+      "relationships": {
+        "target": {"data": {"id": "abc12", "type": "nodes"}}
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+arcopolis (Rust) — Notice and Provenance
+========================================
+
+Independent open-source project
+-------------------------------
+`arcopolis` ships no bundled HTTP/TLS stack or async runtime (optional online
+workflows are transport-agnostic via `online::HttpTransport`) and is not
+affiliated with, endorsed by, or sponsored by CERN / Zenodo, InvenioRDM, OAI,
+DataCite, OpenAIRE, Library of Congress (MODS), Figshare, Dataverse, Dryad,
+OSF, Citation File Format, CodeMeta, SPDX, or GitHub.
+
+Reused crates (MIT / Apache-2.0)
+--------------------------------
+- `quick-xml` (XML pull parsing)
+- `serde` / `serde_json` (JSON/JSONL streaming, RFC 7396 merge patching, typed serialization)
+- `yaml-rust2` (YAML 1.2 parsing for `CITATION.cff`)
+- `spdx` (canonical SPDX license list and expression parser)
+
+Test fixtures
+-------------
+`tests/data/` contains all 13 synthetic fixtures copied from
+`duckdb-arcopolis/test/data/` (`oai_pmh_sample.xml`, `oai_pmh_schemas.xml`,
+`inveniordm_sample.json`, `inveniordm_extended.json`, `inveniordm_full.json`,
+`figshare_sample.json`, `dataverse_sample.json`, `dryad_sample.json`,
+`osf_sample.json`, `citation_cff_sample.cff`, `citation_cff_multi.cff`,
+`zenodo_json_sample.json`, `codemeta_sample.json`), exercised by `tests/parity.rs`
+and `examples/drift_audit.rs`.

@@ -1,0 +1,33 @@
+{
+  "_embedded": {
+    "stash:datasets": [
+      {
+        "id": 9001,
+        "identifier": "doi:10.5061/dryad.example1",
+        "title": "Synthetic Dryad Ecology Dataset",
+        "abstract": "Field observations.",
+        "versionNumber": 3,
+        "curationStatus": "Published",
+        "publicationDate": "2026-04-10",
+        "lastModificationDate": "2026-04-12",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "keywords": ["ecology", "fieldwork"],
+        "methods": "Sampling protocol.",
+        "usageNotes": "See README.",
+        "sharingLink": "https://datadryad.org/stash/share/example",
+        "storageSize": 8192,
+        "manuscriptNumber": "MS-2026-42",
+        "fieldOfScience": "Ecology",
+        "authors": [
+          {"firstName": "Rachel", "lastName": "Carson", "email": "rc@example.org", "orcid": "0000-0001-0000-0001", "affiliation": "Example Marine Lab", "affiliationROR": "https://ror.org/00example"}
+        ],
+        "relatedWorks": [
+          {"relationship": "article", "identifierType": "DOI", "identifier": "https://doi.org/10.5555/article.1"}
+        ],
+        "funders": [
+          {"organization": "Example Science Fund", "identifierType": "ror", "identifier": "https://ror.org/021nxhr62", "awardNumber": "EF-99"}
+        ]
+      }
+    ]
+  }
+}

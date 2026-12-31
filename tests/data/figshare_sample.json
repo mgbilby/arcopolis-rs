@@ -1,0 +1,26 @@
+{
+  "id": 1234567,
+  "doi": "10.6084/m9.figshare.1234567.v2",
+  "title": "Synthetic Figshare Dataset",
+  "description": "<p>Sample Figshare v2/v3 record.</p>",
+  "defined_type_name": "dataset",
+  "published_date": "2026-03-15T12:00:00Z",
+  "modified_date": "2026-04-01T08:30:00Z",
+  "version": 2,
+  "license": {"value": 1, "name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+  "is_embargoed": true,
+  "embargo_date": "2027-01-01T00:00:00Z",
+  "embargo_type": "file",
+  "embargo_reason": "Pending peer review",
+  "categories": [{"id": 10, "title": "Information Systems"}],
+  "tags": ["metadata", "repositories"],
+  "custom_fields": [{"name": "Instrument", "value": "Scanner A"}],
+  "references": ["https://doi.org/10.5555/example"],
+  "url_public_html": "https://figshare.com/articles/dataset/Synthetic/1234567",
+  "authors": [
+    {"id": 99, "full_name": "Ada Lovelace", "orcid_id": "0000-0002-1825-0097", "is_active": true}
+  ],
+  "files": [
+    {"id": 5001, "name": "table.csv", "size": 4096, "computed_md5": "d41d8cd98f00b204e9800998ecf8427e", "mimetype": "text/csv", "download_url": "https://ndownloader.figshare.com/files/5001", "is_link_only": false}
+  ]
+}
