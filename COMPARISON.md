@@ -42,7 +42,6 @@ lossless, dependency-light scholarly repository metadata & workflow gap —
 | Structured `DepositDrift` & manifest license parity reports | — | — | — | — | ✅ |
 | Transport-agnostic OAI harvest & dry-run-by-default InvenioRDM edit/upload/publish/delete/version workflows | live only | live OAI | — | — | ✅ *(pluggable `HttpTransport`)* |
 | Crossref / DataCite / OpenAlex / BibTeX / RIS / CSL conversion | ✅ | — | — | — | out of scope *(use `commonmeta`)* |
-| GitHub-specific `"Full Changelog"` release-note heuristics | — | — | — | — | out of scope *(lives in `florere`)* |
 
 ## Field coverage notes on `commonmeta` 0.14.1
 

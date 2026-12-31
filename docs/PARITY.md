@@ -100,7 +100,7 @@ Every fixture under `tests/data/` (all 13 files) is copied directly from
 | Concrete HTTP/TLS stack | intentionally pluggable via `online::HttpTransport` (no forced `reqwest`/`tokio`/`OpenSSL` dependency) |
 | ORCID validation/normalization | out of scope: use `yorc` (`mgbilby/yorc-rs`) — matches `duckdb-arcopolis` deferring to `duckdb-yorc` |
 | DOI/ROR/ISNI/VIAF scalars & bulk readers | out of scope: use `isni` / `commonmeta` (matches `duckdb-arcopolis` deferring to `duckdb-viaf`) |
-| GitHub-specific changelog-stub detection (`is_changelog_stub`) | intentionally excluded from both `duckdb-arcopolis` and `arcopolis-rs`; lives in `florere` |
+| GitHub-specific changelog-stub detection | intentionally excluded from both `duckdb-arcopolis` and `arcopolis-rs` |
 
 ## Cross-check with the extension
 

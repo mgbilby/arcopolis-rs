@@ -15,10 +15,10 @@ Rust with `#![forbid(unsafe_code)]`.
    accept `&str` or `BufRead` streams; `online` workflows accept any caller-
    supplied `HttpTransport` (a closure or adapter around `ureq`, `reqwest`,
    `hyper`, or test mocks), keeping the crate `wasm32`-compatible.
-3. **Cross-reference sibling crates & repos.** ORCID validation (`yorc`), ISNI
+3. **Cross-reference sibling crates.** ORCID validation (`yorc`), ISNI
    validation (`isni`), MARCXML (`marcrs`), broad format conversion
-   (`commonmeta`), and repository-host-specific release heuristics such as
-   GitHub `"Full Changelog"` stub detection (`florere`) stay outside this crate.
+   (`commonmeta`), and repository-host-specific release heuristics stay outside
+   this crate.
 4. **Safety bounds.**
    - XML nesting depth capped at `128`.
    - Single OAI-PMH `<record>` payload capped at `MAX_RECORD_BYTES` (`64 MiB`).

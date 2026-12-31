@@ -26,7 +26,7 @@ functions across 13 shared synthetic fixtures):
   JSON-LD (incl. `softwareVersion`, object `identifier`, and `license.url`).
 - **`audit`:** `normalize_spdx` (expanded alias table + full `spdx 0.13`
   registry), `is_valid_spdx_id`, and `validate_spdx_expression`. GitHub-specific
-  changelog-stub detection is intentionally excluded (belongs in `florere`).
+  changelog-stub detection is intentionally excluded.
 - **`drift`:** `DepositDrift` and `ManifestLicenseParity` evaluators mirroring
   `duckdb-arcopolis/test/sql/drift_audit.sql`.
 - **`online`:** transport-agnostic (`HttpTransport`) OAI-PMH harvesting and

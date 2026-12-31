@@ -16,15 +16,10 @@ crate in full parity with
 - **Reuses mature codecs, zero duplication.** Built directly on `quick-xml`
   (XML), `serde_json` (JSON/JSONL), `yaml-rust2` (YAML 1.2), and `spdx`
   (canonical SPDX registry and expression parser).
-- **Fills the exact gaps on crates.io.** Streaming OAI-PMH v2.0 XML payload
-  normalization (`oai_dc`, `qdc`, `oai_datacite`, OpenAIRE `cerif` incl. nested
-  wrappers, `mods`) + `Identify`/`ListSets`/`ListMetadataFormats` verb parsers,
-  lossless InvenioRDM metadata across all 12 normalized tables (with legacy
-  Zenodo fallbacks and multi-ID awards), Figshare v2/v3, Dataverse Native API
-  (incl. lossless `DataverseField`), Dryad API v2, OSF API v2 (JSON:API),
-  repository manifests (`CITATION.cff`, `.zenodo.json`, `codemeta.json`),
-  SPDX normalization, typed deposit-drift audits, and transport-agnostic
-  OAI-PMH / InvenioRDM query & dry-run-by-default write workflows.
+- **Fills the scholarly-metadata gaps on crates.io.** Streaming OAI-PMH v2.0
+  XML (`oai_dc`, `qdc`, `oai_datacite`, `cerif`, `mods`), 12-table InvenioRDM,
+  Figshare, Dataverse, Dryad, OSF, citation manifests, SPDX normalization, and
+  transport-agnostic OAI/InvenioRDM workflows.
 - **No DuckDB, no async runtime, no bundled HTTP client, no SQLite, no C deps.**
   `#![forbid(unsafe_code)]`, feature-gated, and pure Rust for `wasm32`.
 - **Full parity with `duckdb-arcopolis` v0.1.0 (76 functions).** Tested against
@@ -95,7 +90,6 @@ cargo run --example drift_audit
 - **[`oai-pmh`](https://crates.io/crates/oai-pmh)** — live HTTP OAI-PMH v2.0 client (feed its raw `<metadata>` strings into `arcopolis::oai`).
 - **[`commonmeta`](https://crates.io/crates/commonmeta)** — broad scholarly format conversion (Crossref, DataCite, OpenAlex, BibTeX, RIS, CSL) and live InvenioRDM pushes.
 - **[`zenodo-rs`](https://crates.io/crates/zenodo-rs)** / **[`figshare-rs`](https://crates.io/crates/figshare-rs)** / **[`datahugger`](https://crates.io/crates/datahugger)** — async REST deposit/download clients.
-- **`florere`** — repository-host-specific release heuristics (e.g., GitHub `"Full Changelog"` stub detection) and authenticated multi-repository sync orchestration.
 
 ## Documentation
 

@@ -1,9 +1,9 @@
 //! High-level offline deposit-drift and cross-manifest parity checks.
 //!
-//! Goes beyond raw parsing to give `florere` and offline audit CLIs typed,
+//! Goes beyond raw parsing to give offline audit CLIs and pipelines typed,
 //! structured findings matching `test/sql/drift_audit.sql` in
 //! `duckdb-arcopolis`. Repository-host-specific heuristics (such as GitHub
-//! `"Full Changelog"` stub detection) belong in `florere`, not `arcopolis`.
+//! release-note parsing) are intentionally outside `arcopolis`.
 
 use serde::{Deserialize, Serialize};
 

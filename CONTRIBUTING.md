@@ -38,10 +38,9 @@ cargo publish --dry-run
   SPDX validators (`quick-xml`, `serde_json`, `yaml-rust2`, `spdx`).
 - **Keep online workflows transport-agnostic.** Never add a concrete HTTP/TLS
   client or async runtime dependency; callers plug in `online::HttpTransport`.
-- **No duplication with sibling crates or repos.** Keep ORCID validation in
-  `yorc`, ISNI in `isni`, MARCXML in `marcrs`, broad format conversion in
-  `commonmeta`, and GitHub-specific release heuristics (like
-  `is_changelog_stub`) in `florere`.
+- **No duplication with sibling crates.** Keep ORCID validation in `yorc`,
+  ISNI in `isni`, MARCXML in `marcrs`, broad format conversion in `commonmeta`,
+  and repository-host-specific release heuristics outside this crate.
 - **Parity with `duckdb-arcopolis`.** Schema, platform, workflow, or audit
   changes update `docs/PARITY.md` and `tests/data/` in the same change set.
 - **No `unsafe`, no panics on untrusted data.**
