@@ -459,9 +459,7 @@ pub fn harvest_oai_pages<T: HttpTransport>(
 
         let recs = parse_oai_document_xml(&reply.body)?;
         for r in recs {
-            if let Some(lim) = options.max_records
-                && out.len() >= lim
-            {
+            if options.max_records.is_some_and(|lim| out.len() >= lim) {
                 return Ok(out);
             }
             out.push(r);
@@ -663,9 +661,7 @@ fn search_inveniordm_path<T: HttpTransport>(
             break;
         }
         for rec in &hits {
-            if let Some(lim) = options.max_records
-                && out.len() >= lim
-            {
+            if options.max_records.is_some_and(|lim| out.len() >= lim) {
                 return Ok(out);
             }
             out.push(serde_json::to_string(rec).map_err(|e| Error::Json(e.to_string()))?);
@@ -1023,10 +1019,10 @@ pub fn create_inveniordm_draft<T: HttpTransport>(
         return res;
     }
     res.applied = true;
-    if let Ok(created) = serde_json::from_str::<Value>(&post_reply.body)
-        && let Some(id) = created.get("id").and_then(Value::as_str)
-    {
-        res.record_id = id.to_owned();
+    if let Ok(created) = serde_json::from_str::<Value>(&post_reply.body) {
+        if let Some(id) = created.get("id").and_then(Value::as_str) {
+            res.record_id = id.to_owned();
+        }
     }
     if publish && !res.record_id.is_empty() {
         let pub_res =
@@ -1405,11 +1401,14 @@ pub fn new_inveniordm_version<T: HttpTransport>(
         return res;
     }
     res.applied = true;
-    if let Ok(created) = serde_json::from_str::<Value>(&reply.body)
-        && let Some(new_id) = created.get("id").and_then(Value::as_str)
-        && !new_id.is_empty()
-    {
-        res.record_id = new_id.to_owned();
+    if let Ok(created) = serde_json::from_str::<Value>(&reply.body) {
+        if let Some(new_id) = created
+            .get("id")
+            .and_then(Value::as_str)
+            .filter(|s| !s.is_empty())
+        {
+            res.record_id = new_id.to_owned();
+        }
     }
     res.message = "new version draft created (not published)".to_owned();
     res

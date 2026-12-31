@@ -546,9 +546,7 @@ pub fn parse_figshare_str(text: &str, max_records: Option<usize>) -> Result<Figs
     for item in serde_json::Deserializer::from_str(text).into_iter::<Value>() {
         let root = item.map_err(|e| Error::Json(e.to_string()))?;
         for obj in unwrap_figshare_articles(&root) {
-            if let Some(lim) = max_records
-                && seen >= lim
-            {
+            if max_records.is_some_and(|lim| seen >= lim) {
                 return Ok(bundle);
             }
             bundle.articles.push(extract_figshare_article(obj));
@@ -726,9 +724,7 @@ pub fn parse_dataverse_str(text: &str, max_records: Option<usize>) -> Result<Dat
     for item in serde_json::Deserializer::from_str(text).into_iter::<Value>() {
         let root = item.map_err(|e| Error::Json(e.to_string()))?;
         for obj in unwrap_dataverse_datasets(&root) {
-            if let Some(lim) = max_records
-                && seen >= lim
-            {
+            if max_records.is_some_and(|lim| seen >= lim) {
                 return Ok(bundle);
             }
             bundle.datasets.push(extract_dataverse_dataset(obj));
@@ -857,9 +853,7 @@ pub fn parse_dryad_str(text: &str, max_records: Option<usize>) -> Result<DryadBu
     for item in serde_json::Deserializer::from_str(text).into_iter::<Value>() {
         let root = item.map_err(|e| Error::Json(e.to_string()))?;
         for obj in unwrap_dryad_datasets(&root) {
-            if let Some(lim) = max_records
-                && seen >= lim
-            {
+            if max_records.is_some_and(|lim| seen >= lim) {
                 return Ok(bundle);
             }
             bundle.datasets.push(extract_dryad_dataset(obj));
@@ -1040,9 +1034,7 @@ pub fn parse_osf_str(text: &str, max_records: Option<usize>) -> Result<OsfBundle
         extract_osf_contributors(&root, &mut bundle.contributors);
         extract_osf_files(&root, &mut bundle.files);
         for obj in unwrap_osf_resources(&root) {
-            if let Some(lim) = max_records
-                && seen >= lim
-            {
+            if max_records.is_some_and(|lim| seen >= lim) {
                 return Ok(bundle);
             }
             let rtype = obj.get("type").and_then(Value::as_str).unwrap_or("");

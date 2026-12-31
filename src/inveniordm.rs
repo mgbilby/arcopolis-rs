@@ -202,8 +202,10 @@ fn localized_string(val: Option<&Value>) -> Option<String> {
     match val {
         Some(Value::String(s)) => non_empty(Some(s)),
         Some(Value::Object(map)) => {
-            if let Some(en) = map.get("en").and_then(Value::as_str)
-                && let Some(clean) = non_empty(Some(en))
+            if let Some(clean) = map
+                .get("en")
+                .and_then(Value::as_str)
+                .and_then(|en| non_empty(Some(en)))
             {
                 return Some(clean);
             }
@@ -280,17 +282,17 @@ pub fn extract_record(obj: &Value) -> InvenioRecord {
             let reltype = id_or_string(item.get("relation_type"))
                 .map(|s| s.to_ascii_lowercase())
                 .unwrap_or_default();
-            if scheme == "url"
-                && let Some(url) = ident
-            {
-                if url.contains("github.com/")
-                    && (reltype == "issupplementto" || reltype == "isderivedfrom")
-                {
-                    source_url = Some(url);
-                    break;
-                }
-                if first_url.is_none() {
-                    first_url = Some(url);
+            if scheme == "url" {
+                if let Some(url) = ident {
+                    if url.contains("github.com/")
+                        && (reltype == "issupplementto" || reltype == "isderivedfrom")
+                    {
+                        source_url = Some(url);
+                        break;
+                    }
+                    if first_url.is_none() {
+                        first_url = Some(url);
+                    }
                 }
             }
         }
@@ -434,9 +436,7 @@ pub fn extract_rights(obj: &Value, out: &mut Vec<InvenioRight>) {
         return;
     }
     // Legacy Zenodo metadata.license fallback
-    if let Some(lic) = meta.get("license")
-        && let Some(license_id) = id_or_string(Some(lic))
-    {
+    if let Some(license_id) = id_or_string(meta.get("license")) {
         out.push(InvenioRight {
             record_id,
             license_id: Some(license_id),
@@ -720,12 +720,12 @@ pub fn extract_locations(obj: &Value, out: &mut Vec<InvenioLocation>) {
         }
         let mut lat = None;
         let mut lon = None;
-        if let Some(coords) = feat
+        if let Some((x, y)) = feat
             .get("geometry")
             .and_then(|g| g.get("coordinates"))
             .and_then(Value::as_array)
-            && coords.len() >= 2
-            && let (Some(x), Some(y)) = (coords[0].as_f64(), coords[1].as_f64())
+            .filter(|c| c.len() >= 2)
+            .and_then(|c| Some((c[0].as_f64()?, c[1].as_f64()?)))
         {
             lon = Some(x);
             lat = Some(y);
@@ -798,9 +798,7 @@ pub fn parse_inveniordm_str(text: &str, max_records: Option<usize>) -> Result<In
     for item in stream {
         let root = item.map_err(|e| Error::Json(e.to_string()))?;
         for obj in unwrap_inveniordm_records(&root) {
-            if let Some(lim) = max_records
-                && seen >= lim
-            {
+            if max_records.is_some_and(|lim| seen >= lim) {
                 return Ok(bundle);
             }
             bundle.records.push(extract_record(obj));

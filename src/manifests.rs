@@ -131,16 +131,18 @@ pub fn parse_citation_cff(yaml_text: &str) -> Result<Vec<CitationCffRecord>> {
             ..Default::default()
         };
 
-        if rec.doi.is_none()
-            && let Some(idents) = yaml_get(&doc, "identifiers").and_then(Yaml::as_vec)
-        {
-            for id_entry in idents {
-                let is_doi = yaml_get(id_entry, "type")
-                    .and_then(yaml_scalar)
-                    .is_some_and(|t| t.eq_ignore_ascii_case("doi"));
-                if is_doi && let Some(val) = yaml_get(id_entry, "value").and_then(yaml_scalar) {
-                    rec.doi = Some(val);
-                    break;
+        if rec.doi.is_none() {
+            if let Some(idents) = yaml_get(&doc, "identifiers").and_then(Yaml::as_vec) {
+                for id_entry in idents {
+                    let is_doi = yaml_get(id_entry, "type")
+                        .and_then(yaml_scalar)
+                        .is_some_and(|t| t.eq_ignore_ascii_case("doi"));
+                    if is_doi {
+                        if let Some(val) = yaml_get(id_entry, "value").and_then(yaml_scalar) {
+                            rec.doi = Some(val);
+                            break;
+                        }
+                    }
                 }
             }
         }

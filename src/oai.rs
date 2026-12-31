@@ -225,14 +225,14 @@ fn parse_xml_subtree(xml: &str) -> Result<(XmlNode, Option<String>)> {
                 let end_name = e.name();
                 let close_ln = local_name(end_name.as_ref());
                 if let Some(node) = stack.pop() {
-                    if stack.len() == meta_depth
-                        && close_ln == "metadata"
-                        && let Some(start_b) = meta_start_byte.take()
-                        && start_b <= pos_before
-                    {
-                        let inner = xml[start_b..pos_before].trim();
-                        if !inner.is_empty() {
-                            raw_metadata_xml = Some(inner.to_owned());
+                    if stack.len() == meta_depth && close_ln == "metadata" {
+                        if let Some(start_b) = meta_start_byte.take() {
+                            if start_b <= pos_before {
+                                let inner = xml[start_b..pos_before].trim();
+                                if !inner.is_empty() {
+                                    raw_metadata_xml = Some(inner.to_owned());
+                                }
+                            }
                         }
                     }
                     if let Some(parent) = stack.last_mut() {
