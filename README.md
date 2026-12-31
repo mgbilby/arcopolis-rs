@@ -7,8 +7,7 @@
 [![CI](https://github.com/mgbilby/arcopolis-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/mgbilby/arcopolis-rs/actions/workflows/ci.yml)
 [![Rust 1.87+](https://img.shields.io/badge/rust-1.87%2B-orange.svg)](#minimum-supported-rust-version)
 
-Scholarly repository and deposit metadata crosswalk for Rust — the companion
-crate in full parity with
+Rust crate for reading, auditing, and editing scholarly repository harvesting protocols (OAI-PMH) and platform-specific deposit metadata (Zenodo, Figshare, Dataverse, Dryad, OSF, etc.), excluding DataCite and ORCID bulk dumps. A companion in full parity with
 [`duckdb-arcopolis`](https://github.com/mgbilby/duckdb-arcopolis).
 
 - **Reuses mature codecs, zero duplication.** Built directly on `quick-xml`
